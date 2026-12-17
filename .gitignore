@@ -1,0 +1,2 @@
+# Local secrets (e.g. SpringBoot/.env with DB_PASSWORD)
+.env

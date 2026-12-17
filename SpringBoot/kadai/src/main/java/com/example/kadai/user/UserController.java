@@ -14,6 +14,7 @@ import com.example.kadai.user.User;
 
 import org.apache.tomcat.util.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,6 +39,10 @@ import java.util.Optional;
 public class UserController {
     @Autowired
     private UserRepository repository;
+
+    // Where uploaded images are written (app.image-dir in application.properties).
+    @Value("${app.image-dir}")
+    private String imageDir;
 
     @GetMapping
     public List<User> getAllUsers() {
@@ -68,7 +73,7 @@ public class UserController {
 
                 // Save the image file to the specified directory
                 Path targetLocation = Paths
-                        .get("/Users/minpyaythein/Desktop/Kadai/Vuejs/kadai/src/components/images", fileName);
+                        .get(imageDir, fileName);
                 try (OutputStream outputStream = new FileOutputStream(targetLocation.toFile())) {
                     outputStream.write(decodedBytes);
                 }
@@ -110,7 +115,7 @@ public class UserController {
 
                 // Save the image file to the specified directory
                 Path targetLocation = Paths
-                        .get("/Users/minpyaythein/Desktop/Kadai/Vuejs/kadai/src/components/images", fileName);
+                        .get(imageDir, fileName);
                 try (OutputStream outputStream = new FileOutputStream(targetLocation.toFile())) {
                     outputStream.write(decodedBytes);
                 }
